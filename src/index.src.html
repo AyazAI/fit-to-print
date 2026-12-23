@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fit to Print: a font fitted to how you read</title>
+<meta name="description" content="Answer some silly questions. A small AI times you, reshapes the letters, and cuts you a font you can install.">
+<meta property="og:title" content="Fit to Print">
+<meta property="og:description" content="A font fitted to how you read. Answer silly questions, get your own font file.">
+<meta property="og:image" content="https://ayazai.github.io/fit-to-print/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>/*CSS*/</style>
+</head>
+<body data-view="intro">
+
+<main id="intro">
+  <canvas id="sheet" aria-hidden="true"></canvas>
+  <div class="lead">
+    <h1>Fit to<br>Print</h1>
+    <p>Answer some silly true or false questions. A small AI times how fast you read each one, reshapes the letters, and cuts you a font of your own.</p>
+    <p class="row"><button class="cut" id="begin">Get fitted</button></p>
+    <p class="small">About three minutes. Your answers stay on this page.<br>In a hurry? <button class="link" id="pretend">Watch a pretend reader do it</button></p>
+  </div>
+</main>
+
+<main id="size">
+  <h2>Pick a small size</h2>
+  <p>Make this as small as you can read without effort. Letter shape matters more when text is small.</p>
+  <p id="sizeSample">A giraffe has a longer neck than a pig</p>
+  <input type="range" id="sizeRange" min="9" max="26" step="0.5" value="14" aria-label="Text size">
+  <p class="how">Then answer each sentence as fast as you can read it. Press <kbd>←</kbd> for false and <kbd>→</kbd> for true, or tap the buttons. The first four are practice.</p>
+  <p><button class="cut" id="go">Start reading</button></p>
+</main>
+
+<main id="trial">
+  <header>
+    <svg id="tape" aria-hidden="true"></svg>
+    <p id="stage"></p>
+  </header>
+  <div id="stagebox">
+    <svg id="morph" aria-hidden="true"></svg>
+    <p id="sentence" aria-live="assertive"></p>
+    <p id="oops"></p>
+  </div>
+  <div class="answers">
+    <button id="no"><span>←</span> False</button>
+    <button id="yes">True <span>→</span></button>
+  </div>
+</main>
+
+<main id="result">
+  <section class="piece">
+    <svg id="big" role="img" aria-label="Your letter a drawn over the plain one"></svg>
+    <div>
+      <p id="whose"></p>
+      <h2 id="fontname"></h2>
+      <label id="nameit">Your name <input id="name" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Type your name"></label>
+      <dl id="measures"></dl>
+      <p class="small" id="measureNote"></p>
+      <p class="row" id="take">
+        <button class="cut" id="download">Download the font</button>
+        <button class="plain" id="picture">Save a picture</button>
+        <button class="plain" id="link">Copy link</button>
+      </p>
+      <p class="row" id="own"><button class="cut" id="fitme">Get fitted yourself</button> <button class="plain" id="download2">Download this font</button></p>
+    </div>
+  </section>
+
+  <section id="racebox">
+    <h2 id="verdict"></h2>
+    <div id="bars"></div>
+    <p id="racetext"></p>
+    <p class="row"><button class="plain" id="more">Race 10 more pairs</button> <button class="plain" id="tune">Keep tuning: 24 more questions</button></p>
+  </section>
+
+  <section id="triedbox">
+    <h2>Every shape you read</h2>
+    <p>Your fastest answers first. Single times are mostly luck, so the AI looks for the pattern across all of them.</p>
+    <div id="tried"></div>
+  </section>
+
+  <section>
+    <h2>Try it on</h2>
+    <div class="row toggle" role="group" aria-label="Font"><button id="wearMine" aria-pressed="true">Yours</button><button id="wearPlain" aria-pressed="false">Plain</button></div>
+    <p id="try" contenteditable="true" spellcheck="false">Type anything here. These letters come from the same font file you can download. Pack my box with five dozen liquor jugs, 0123456789.</p>
+  </section>
+
+  <footer class="small">
+    <p>This is a toy, not an eye test. A few minutes of reading is thin evidence, and the page shows you how thin. <a href="https://github.com/AyazAI/fit-to-print">How it works and the code</a></p>
+    <p>Letters: a modified Roboto Flex, SIL Open Font License. Your font has the same licence.</p>
+  </footer>
+</main>
+
+<p id="badge">Pretend reader, sped up</p>
+<p id="toast" role="status"></p>
+<script>/*JS*/</script>
+</body>
+</html>
