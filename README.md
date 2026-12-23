@@ -23,7 +23,7 @@ I haven't tested this on real people yet. I did test it on 600 made-up readers, 
 | Some | 0.7% | 5.9% | 59% | 2% / 98% / 0% |
 | A lot | 3.1% | 11.3% | 68% | 3% / 97% / 0% |
 
-So it finds part of the way there if letter shape matters a lot to you, and is a coin toss if it doesn't. More than twice as many answers helped only a little. You can run this yourself with `node test/simulate.js`.
+So it finds part of the way there if letter shape matters a lot to you, and is a coin toss if it doesn't. More than twice as many answers helped only a little. You can run this yourself with `node test/simulate.js 150 0.27`.
 
 This is a toy. It isn't an eye test and it makes no claims about any reading condition.
 
